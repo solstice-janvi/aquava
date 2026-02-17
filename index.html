@@ -71,6 +71,23 @@
             background: rgba(6, 14, 26, 0.8) !important;
             backdrop-filter: blur(20px);
         }
+
+        /* Custom Logo Container to fix visual weight */
+        .logo-wrapper {
+            width: 180px; /* Increased width */
+            height: 60px;  /* Increased height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* overflow: hidden; */
+        }
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(2.8); /* Significantly increased scale to zoom into the branding */
+            filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.3));
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -79,19 +96,23 @@
 
     <!-- Navigation -->
     <nav id="navbar" class="fixed w-full z-[100] px-4 md:px-6 py-6 transition-all duration-500">
-        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-6 py-3 md:px-10">
-            <div class="text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
-                    <div class="flex items-center gap-4">
-        <img src="AQUAVA.png" class="w-14 h-14" alt="AQUAVA Logo">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-6 py-2 md:px-10">
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center">
+                <div class="logo-wrapper">
+                    <img src="AQUAVA.png" class="logo-img" alt="AQUAVA">
                 </div>
-                AQUAVA
-            </div>
+            </a>
+
+            <!-- Nav Links -->
             <div class="hidden lg:flex gap-10 font-medium text-[10px] uppercase tracking-[0.25em]">
                 <a href="#mission" class="hover:text-cyan-400 transition-colors">Our Vision</a>
                 <a href="#tech" class="hover:text-cyan-400 transition-colors">Bio-Tech</a>
                 <a href="#impact" class="hover:text-cyan-400 transition-colors">Impact</a>
                 <a href="#notify" class="hover:text-cyan-400 transition-colors">Waitlist</a>
             </div>
+
+            <!-- CTA -->
             <button onclick="document.getElementById('notify').scrollIntoView({behavior:'smooth'})" class="bg-white text-slate-900 px-6 py-2.5 rounded-full font-bold text-[10px] hover:bg-cyan-400 hover:text-white transition-all uppercase tracking-widest active:scale-95">
                 Join Revolution
             </button>
@@ -308,6 +329,7 @@
         // 1. Water Particle Background
         function createParticles() {
             const container = document.getElementById('water-particles');
+            if(!container) return;
             for (let i = 0; i < 25; i++) {
                 const bubble = document.createElement('div');
                 bubble.className = 'bubble';
@@ -350,6 +372,7 @@
         function updateCountdown() {
             const d = document.getElementById('days');
             const h = document.getElementById('hours');
+            if(!d || !h) return;
             let days = parseInt(d.innerText);
             let hours = parseInt(h.innerText);
             
